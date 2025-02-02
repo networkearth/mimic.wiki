@@ -55,4 +55,38 @@ When starting one of these problems, you'll typically have access only to the sp
 
 Constructing these spaces can be highly data-intensive. For example, a fish movement model may require integrating tens of gigabytes of environmental data. To handle this efficiently, a scalable database like Athena is strongly recommended.
 
-To streamline your workflow, it's best practice to create a `behavioral_space` folder in each `mimic` project to store the SQL used for building behavioral spaces
+To streamline your workflow, it's best practice to create a `behavioral_space` folder in each `mimic` project to store the SQL used for building behavioral spaces.
+
+## Splitting the Data
+
+As with any machine learning project, you’ll need to separate your data into training, validation, and test sets. However, a key consideration is that much of your data may come from the same individuals, introducing high correlation. To prevent your model from “cheating,” it’s best to split by individual—assigning some to training, validation, and test sets separately whenever possible.
+
+## Organizing Your mimic Workflow
+One of the core principles of mimic is iterative development—building multiple models with different features, hyperparameters, and configurations. However, without a clear organization system, this can quickly become unmanageable. Here are some best practices to keep your work structured and reproducible.
+
+**Versioning Strategy**
+
+We recommend a three-tier versioning system:
+
+`<features_id>.<contrasts_id>.<model_id>`
+
+1. Features ID (`features_id`): Increment this whenever you add new features, change normalization, or modify your train/validation split.
+2. Contrasts ID (`contrasts_id`): Change this when adjusting contrast sampling parameters.
+3. Model ID (`model_id`): Use this to track different feature subsets used in training.
+
+For inferences, we suggest maintaining separate tables for:
+
+- Inferences over contrasts
+- Inferences over full behavioral spaces
+
+**Saving Configs & Code**
+
+To maintain clarity and reproducibility, we recommend structuring your project with dedicated folders for each key step, storing relevant SQL and JSON files:
+
+- `behavioral_spaces/` – SQL defining feature tables
+- `contrasts/` – SQL defining contrast sets
+- `datasets/` – Processed training/validation/test data
+- `models/` – Model configurations and checkpoints
+- `inferences/` – Inference results and scripts
+
+By following this structure, you can easily track iterations, reproduce results, and avoid organizational chaos.
