@@ -50,4 +50,4 @@ Alright with those two definitions out of the way we can be very concise about w
 
 # What Next?
 
-Check out the guide on using `mimic` to build mimics!
+Check out the [guide](https://github.com/networkearth/mimic/wiki/How-to-Build-and-Use-a-Mimic) on using `mimic` to build mimics!
