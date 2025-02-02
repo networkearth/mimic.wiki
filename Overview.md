@@ -12,13 +12,11 @@ This approach differs from the more common practice of predicting specific movem
 
 This process of progressive development is further strengthened by leveraging models as tools for exploratory data analysis (EDA). Because the model is probabilistic, it assigns a likelihood to each choice and trajectory and therefore can highlight specific decisions, individuals, locations, or time periods where the predicted likelihoods are unusually low compared to the rest of the data. These act as exemplars for further study. Additionally, as new models are developed, comparing likelihoods across versions can reveal what each model captures — or fails to capture — about the system. This makes the modeling process not only predictive but also a dynamic tool for uncovering patterns, refining hypotheses, and identifying areas that warrant deeper investigation.
 
-However, the kind of progressive development described here is only feasible if the process of building and refining models - beyond the initial feature engineering - is quick and efficient. Iterative modeling and EDA become impractical if each iteration demands significant time and effort.
+It's also worth pointing out how broadly applicable this framing is. While our motivating example focused on one species - Chinook salmon - and one aspect of behavior - movement - this methodology is equally applicable to any problem that can be framed in terms of discreet decisions $d_i$ and choices $c_{i,j}$. This could include movements of other species such as birds or mammals and other behaviors such as food selection, mating choices, or timing of spawning. By adapting the feature set and decision structure to the system of interest, researchers can reuse the same tools to study a wide variety of different behaviors. 
+
+However, all of this is only feasible if the process of building and refining models - beyond the initial feature engineering - is quick and efficient. Iterative modeling and EDA become impractical if each iteration demands significant time and effort.
 
 And that, is where `mimic` comes in. `mimic` is a toolset to make iterative development of discrete choice, probabilistic behavioral models quick and efficient. 
-
-# Beyond Movement
-
-Our motivating example focused on one species - Chinook salmon - and one aspect of behavior - movement - but this methodology is equally applicable to any problem that can be framed in terms of discreet decisions $d_i$ and choices $c_{i,j}$. This could include movements of other species such as birds or mammals and other behaviors such as food selection, mating choices, or timing of spawning. By adapting the feature set and decision structure to the system of interest, researchers can reuse the same tools to study a wide variety of different behaviors. 
 
 # What Goes In and What Comes Out
 
