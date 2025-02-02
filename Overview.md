@@ -1,0 +1,17 @@
+# The Motivation for `mimic`
+
+> TL;DR - `mimic` is nothing more than a toolset to help make iterative development of probabilistic behavioral models quick and efficient. 
+
+`mimic` arose from a desire to model fish movement from pop up satellite tagging data<sup>[1](https://link.springer.com/article/10.1007/s10641-021-01083-x),[2](https://link.springer.com/article/10.1007/s10641-019-00889-0)</sup>. Amongst other things, these tags give us a likely trajectory through space for each fish for the duration of the tag's life. Something like the following:
+
+<img width="500" alt="runs" src="https://github.com/user-attachments/assets/5b392a5d-1874-4282-be2e-f1ef6a6f4cce" />
+
+where each color is a different fish. So how to build a model of such movement? Well, animal movement can be modeled as a discrete Markov process by discretizing the environment into a grid. At each time step, the movement can be represented as a decision, $d_i$, among a set of possible choices, $c_{i,j}$, where each choice corresponds to a grid cell the animal might reasonably move to given its current location. Then, with information about these choices, $\vec{v}\_{i}$, the model would predict the conditional probability $P(c_{i,j} | \vec{v}_{i})$ - the likelihood of the animal moving to a specific grid cell in the next time step.
+
+This approach differs from the more common practice of predicting specific movement parameters<sup>[3](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0235750)</sup>, such as step lengths and turning angles, by instead focusing on probabilities across discrete options. This provides a key advantage because models predicting specific movements require high precision to avoid compounding errors during simulation whereas probability-based models allow for broader applications by tracking how an individual's probability mass spreads across potential trajectories over time. This flexibility enables model developers to deliver meaningful results early on, using available data, while continuing to refine and improve predictions as more information becomes available.
+
+This process of progressive development is further strengthened by leveraging models as tools for exploratory data analysis (EDA). Because the model is probabilistic, it assigns a likelihood to each choice and trajectory and therefore can highlight specific decisions, individuals, locations, or time periods where the predicted likelihoods are unusually low compared to the rest of the data. These act as exemplars for further study. Additionally, as new models are developed, comparing likelihoods across versions can reveal what each model captures — or fails to capture — about the system. This makes the modeling process not only predictive but also a dynamic tool for uncovering patterns, refining hypotheses, and identifying areas that warrant deeper investigation.
+
+However, the kind of progressive development described here is only feasible if the process of building and refining models - beyond the initial feature engineering - is quick and efficient. Iterative modeling and EDA become impractical if each iteration demands significant time and effort.
+
+And that, is where `mimic` comes in. `mimic` is nothing more than a toolset to help make iterative development of probabilistic behavioral models quick and efficient. 
