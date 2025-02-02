@@ -1,3 +1,10 @@
+# Quick Start Guide
+
+A mimic is built by:
+
+1. Building a training [behavioral space](https://github.com/networkearth/mimic/wiki/Overview#what-goes-in-and-what-comes-out) with an `_individual` column designating who the choices came from and a `_train` column indicating whether the data should be used for training or testing. 
+2. Running contrast sampling to prepare the data for log-odds modeling - [`mimic log-odds build-contrast`](https://github.com/networkearth/mimic/wiki/API-Documentation#4-building-contrasts)
+
 # Theory
 
 ## Background
@@ -47,7 +54,7 @@ In summary the steps in applying log-odds modeling are:
 - Apply log-odds modeling to the contrasts, taking advantage of cloud compute to efficiently search the hyperparameter space
 - Use the trained model to make inferences on the original decisions (as opposed to the contrasts)
 
-# In Practice
+# Practical Tips
 
 ## Building the Behavioral Space
 
@@ -61,7 +68,7 @@ To streamline your workflow, it's best practice to create a `behavioral_space` f
 
 As with any machine learning project, you’ll need to separate your data into training, validation, and test sets. However, a key consideration is that much of your data may come from the same individuals, introducing high correlation. To prevent your model from “cheating,” it’s best to split by individual—assigning some to training, validation, and test sets separately whenever possible.
 
-## Organizing Your mimic Workflow
+## Organizing Your `mimic` Workflow
 One of the core principles of mimic is iterative development—building multiple models with different features, hyperparameters, and configurations. However, without a clear organization system, this can quickly become unmanageable. Here are some best practices to keep your work structured and reproducible.
 
 **Versioning Strategy**
