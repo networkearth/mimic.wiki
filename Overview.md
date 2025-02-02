@@ -1,6 +1,6 @@
 # The Motivation for `mimic`
 
-> TL;DR - `mimic` is nothing more than a toolset to help make iterative development of probabilistic behavioral models quick and efficient. 
+> TL;DR - `mimic` is a toolset to make iterative development of discrete choice, probabilistic behavioral models quick and efficient.
 
 `mimic` arose from a desire to model fish movement from pop up satellite tagging data<sup>[1](https://link.springer.com/article/10.1007/s10641-021-01083-x),[2](https://link.springer.com/article/10.1007/s10641-019-00889-0)</sup>. Amongst other things, these tags give us a likely trajectory through space for each fish for the duration of the tag's life. Something like the following:
 
@@ -14,4 +14,36 @@ This process of progressive development is further strengthened by leveraging mo
 
 However, the kind of progressive development described here is only feasible if the process of building and refining models - beyond the initial feature engineering - is quick and efficient. Iterative modeling and EDA become impractical if each iteration demands significant time and effort.
 
-And that, is where `mimic` comes in. `mimic` is nothing more than a toolset to help make iterative development of probabilistic behavioral models quick and efficient. 
+And that, is where `mimic` comes in. `mimic` is a toolset to make iterative development of discrete choice, probabilistic behavioral models quick and efficient. 
+
+# What Goes In and What Comes Out
+
+> TL;DR - `mimic` takes training behavioral spaces and produces mimics and then uses those mimics to produce probabilities over inferential behavioral spaces. 
+
+First, some terminology to make our lives easier. 
+
+Discreet choice, probabilistic behavioral model is a mouthful so from now on we'll just refer to such a model as a "mimic". From here on out, when we you see the word mimic with no text formatting that's referring to a model whereas `mimic` with formatting refers to the tool/codebase. 
+
+Now mimics are built like any other model - with data. However, for mimics that data comes in a very specific form - as a series of decisions $d_i$ with a set of possible choices $c_{i,j}$ (of which one was selected) and a set of feature vectors $\vec{v}\_{i,j}$ describing each of these choices. This means that we can format our entire training dataset like this:
+
+| _decision | _choice | feature1 | feature2 | ... | featureN | _selected |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | 0 |  4.0 | "blue" | ... | 0.14 | False |
+| 0 | 0 |  4.2 | "green" | ... | 0.98 | True |
+| ... | ... | ... | ... | ... | ... | ... |
+| M | 1 |  9.1 | "yellow" | ... | -0.24 | False |
+
+If, on the other hand, we were trying to use our mimic to make inferences about behavior, we'd end up with a very similar looking table:
+
+| _decision | _choice | feature1 | feature2 | ... | featureN | probability |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | 0 |  4.0 | "blue" | ... | 0.14 | 0.1 |
+| 0 | 0 |  4.2 | "green" | ... | 0.98 | 0.9 |
+| ... | ... | ... | ... | ... | ... | ... |
+| M | 1 |  9.1 | "yellow" | ... | -0.24 | 0.25 |
+
+Where nothing is different from the training dataset besides the replacement of the "_selected" column for a "probability" column. Given the other columns are shared, we give them a name - a behavioral space - as they describe the space of behaviors over which we will either be training or inferencing. 
+
+Alright with those two definitions out of the way we can be very concise about what goes into `mimic` and what comes out:
+
+`mimic` takes training behavioral spaces and produces mimics and then uses those mimics to produce probabilities over inferential behavioral spaces. 
