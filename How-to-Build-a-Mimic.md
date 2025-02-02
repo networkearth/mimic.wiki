@@ -46,3 +46,13 @@ In summary the steps in applying log-odds modeling are:
 - Resample the choices using contrast sampling
 - Apply log-odds modeling to the contrasts, taking advantage of cloud compute to efficiently search the hyperparameter space
 - Use the trained model to make inferences on the original decisions (as opposed to the contrasts)
+
+# In Practice
+
+## Building the Behavioral Space
+
+When starting one of these problems, you'll typically have access only to the specific decisions made by individuals in the training data. To train a model, you’ll need to reconstruct the decision space—identifying all available choices at each step and joining relevant features. The same process is required at inference time, making it crucial to retain and reuse the code used to build the training behavioral space.
+
+Constructing these spaces can be highly data-intensive. For example, a fish movement model may require integrating tens of gigabytes of environmental data. To handle this efficiently, a scalable database like Athena is strongly recommended.
+
+To streamline your workflow, it's best practice to create a `behavioral_space` folder in each `mimic` project to store the SQL used for building behavioral spaces
