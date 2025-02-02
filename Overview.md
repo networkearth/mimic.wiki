@@ -47,3 +47,7 @@ Where nothing is different from the training dataset besides the replacement of 
 Alright with those two definitions out of the way we can be very concise about what goes into `mimic` and what comes out:
 
 `mimic` takes training behavioral spaces and produces mimics and then uses those mimics to produce probabilities over inferential behavioral spaces. 
+
+# What Next?
+
+Check out the guide on using `mimic` to build mimics!
