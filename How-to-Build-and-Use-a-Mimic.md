@@ -104,3 +104,36 @@ To maintain clarity and reproducibility, we recommend structuring your project w
 - `inferences/` – Inference results and scripts
 
 By following this structure, you can easily track iterations, reproduce results, and avoid organizational chaos.
+
+## EDA and Debugging
+
+One of the key strengths of `mimic` is its ability to facilitate exploratory data analysis (EDA) through probabilistic modeling. Unlike deterministic models that require highly predictive features to be useful, mimic models assign probabilities to each decision, allowing for early insights even when predictive power is limited. This makes it possible to extract meaningful patterns from behavioral data while iteratively refining models.
+
+A major advantage of this approach is that the model itself highlights patterns and gaps in the data. By comparing likelihoods across different individuals, locations, or time periods, users can pinpoint unexpected behaviors, low-confidence predictions, and areas where additional features may improve accuracy. For example, in movement modeling, `mimic` can reveal migration tendencies, deviations from expected paths, or correlations with environmental factors.
+
+But enough talk, a picture is worth a thousand words! We'll show two examples of how this can be put in practice from the problem that spawned `mimic`. 
+
+![ll_change_train](https://github.com/user-attachments/assets/b57a6301-c5bc-4c25-a7ca-65fe2552b088)
+
+Here we have three plots, one each for a different movement mimic. To build these models we discretized space into Uber h3 cells (resolution 4) and allowed the fish to pick from any h3 cell within 100km. This usually resulted in 19 choices. So without any information at all we'd have a 1/19 chance of predicting the right movement. We then built three different models, each with a little bit more information. The first only had information on how far the fish would go, the second included information on direction, and the third information on food sources as well (mixed layer thickness and net primary productivity for those interested). What each of the plots show us is how the average log likelihood changed, per individual, with each update to the model (over the individuals in the training data). Positive numbers are good, negative numbers are bad. The colors represent the areas in which the fish were caught.
+
+Right away we can see that distance is super helpful to all of the regions, direction was very helpful to the yellow and dark blue regions, and food was especially helpful in the areas where direction was a bit of a wash. Lots of helpful insight and direction with very little effort (all we did was run `mimic log-odds run-batch-infer` three times and then run a query over Athena). 
+
+Here's the same for our validation set:
+
+![ll_change_val](https://github.com/user-attachments/assets/9245c39f-29b9-41df-90cb-93580f60b492)
+
+We can break this down even further and look at specific decisions from individuals who either performed really well or really poorly.
+
+![hd_positive](https://github.com/user-attachments/assets/9145fcc2-1343-4741-86c1-3bfc3eac583a)
+
+For example here are three fish from our validation set that performed quite well when we added the direction information. These plots show the movement decisions as arrows where the color indicates the change in log likelihood for that specific decision in moving from one model to the other. Here blue is good and red is bad. 
+
+Compare this to a set of fish that did quite poorly when we added the direction feature:
+
+![hd_negative](https://github.com/user-attachments/assets/02e3754a-87d0-43c1-a0b4-3f39b2cbb716)
+
+and a clear pattern emerges - our direction feature allowed our model to figure out that these fish (in aggregate) have a tendency to move south east when they decide to really go for it. And once again getting this data was really simple. 
+
+All in all this example shows that by using this modeling process and looking at the likelihood changes per individual, decision, or group of choices, the modeling can be used to identify classes of behaviors that warrant additional investigation as well as identify general tendencies in the data. You can use the model to help build the model. 
+
