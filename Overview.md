@@ -16,6 +16,10 @@ However, the kind of progressive development described here is only feasible if 
 
 And that, is where `mimic` comes in. `mimic` is a toolset to make iterative development of discrete choice, probabilistic behavioral models quick and efficient. 
 
+# Beyond Movement
+
+Our motivating example focused on one species - Chinook salmon - and one aspect of behavior - movement - but this methodology is equally applicable to any problem that can be framed in terms of discreet decisions $d_i$ and choices $c_{i,j}$. This could include movements of other species such as birds or mammals and other behaviors such as food selection, mating choices, or timing of spawning. By adapting the feature set and decision structure to the system of interest, researchers can reuse the same tools to study a wide variety of different behaviors. 
+
 # What Goes In and What Comes Out
 
 > TL;DR - `mimic` takes training behavioral spaces and produces mimics and then uses those mimics to produce probabilities over inferential behavioral spaces. 
