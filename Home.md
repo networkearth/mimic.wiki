@@ -1,6 +1,8 @@
 Welcome to the `mimic` wiki!
 
+## Table of Contents
+
 - [Overview](https://github.com/networkearth/mimic/wiki/Overview)
-- [Guide to Building a Mimic]
+- [Guide to Building a Mimic](https://github.com/networkearth/mimic/wiki/How-to-Build-a-Mimic)
 - [Deploying to the Cloud](https://github.com/networkearth/mimic/wiki/Deployment)
 - [API Documentation](https://github.com/networkearth/mimic/wiki/API-Documentation)
