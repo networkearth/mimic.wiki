@@ -3,7 +3,14 @@
 A mimic is built by:
 
 1. Building a training [behavioral space](https://github.com/networkearth/mimic/wiki/Overview#what-goes-in-and-what-comes-out) with an `_individual` column designating who the choices came from and a `_train` column indicating whether the data should be used for training or testing. 
-2. Running contrast sampling to prepare the data for log-odds modeling - [`mimic log-odds build-contrast`](https://github.com/networkearth/mimic/wiki/API-Documentation#4-building-contrasts)
+2. [`mimic log-odds build-contrast`](https://github.com/networkearth/mimic/wiki/API-Documentation#4-building-contrasts) - Running [contrast sampling](https://github.com/networkearth/mimic/wiki/How-to-Build-a-Mimic#contrast-sampling) to prepare the data for [log-odds modeling](https://github.com/networkearth/mimic/wiki/How-to-Build-a-Mimic#contrast-sampling)
+3. [`mimic log-odds build-dataset`](https://github.com/networkearth/mimic/wiki/API-Documentation#1-building-training-sets) - Converting the data into log-odds tensorflow format. 
+4. [`mimic log-odds run-experiment`](https://github.com/networkearth/mimic/wiki/API-Documentation#2-building-models) - Train mimics (models) over a hyper parameter search. 
+
+A mimic is used by:
+
+1. Building a [behavioral space](https://github.com/networkearth/mimic/wiki/Overview#what-goes-in-and-what-comes-out). 
+2. [`mimic log-odds run-batch-infer`](https://github.com/networkearth/mimic/wiki/API-Documentation#3-making-inferences) - Use your model to run inferences!
 
 # Theory
 
