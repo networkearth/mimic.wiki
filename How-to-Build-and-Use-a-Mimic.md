@@ -98,10 +98,10 @@ For inferences, we suggest maintaining separate tables for:
 To maintain clarity and reproducibility, we recommend structuring your project with dedicated folders for each key step, storing relevant SQL and JSON files:
 
 - `behavioral_spaces/` – SQL defining feature tables
-- `contrasts/` – SQL defining contrast sets
-- `datasets/` – Processed training/validation/test data
-- `models/` – Model configurations and checkpoints
-- `inferences/` – Inference results and scripts
+- `contrasts/` – JSON defining contrast sets
+- `datasets/` – JSON defining datasets
+- `models/` – JSON Model configurations and checkpoints
+- `inferences/` – JSON Inference runs and scripts
 
 By following this structure, you can easily track iterations, reproduce results, and avoid organizational chaos.
 
